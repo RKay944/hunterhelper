@@ -29,6 +29,12 @@
       </div>
     </nav>
     <!-- Page content here -->
+         <ul>
+  {% for monster in monsters %}
+  <li>{{monster['name'] }} - {{ monster['type'] }}</li>
+  {% endfor %}
+  </ul>
+
     <div class="p-4"></div>
     <div class="hero bg-base-200 min-h-screen">
   <div class="hero-content text-center">

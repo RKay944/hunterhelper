@@ -1,4 +1,4 @@
-from flask import Flask
+from flask import Flask, render_template
 import sqlite3
 
 app = Flask(__name__)
@@ -11,4 +11,6 @@ def GetDB():
 @app.route("/")
 def home():
     db = GetDB()
-    return "hola"
+    monsters = db.execute("SELECT * FROM monsters").fetchall()
+    db.close()
+    return render_template('index.html', monsters=monsters)
