@@ -4,9 +4,16 @@ import sqlite3
 app = Flask(__name__)
 
 def GetDB():
-    db = sqlite3.connect("database/data.db")
-    db.row_factory = sqlite3.Row
-    return db
+    conn = sqlite3.connect('database/data.db')
+    c = conn.cursor()
+    c.execute('''
+        CREATE TABLE IF NOT EXISTS monsters (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            name TEXT NOT NULL,
+            type TEXT
+        )
+    ''')
+    return conn
 
 @app.route("/")
 def home():
